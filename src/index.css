@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html,
+  body {
+    background-color: #060908;
+    color: #faf6ec;
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-luxury-serif {
+  font-family: var(--font-serif);
+}
+
+/* Deep Emerald to Obsidian Night Canvas */
+.luxury-night-bg {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 22%, rgba(20, 68, 52, 0.72) 0%, rgba(13, 43, 34, 0.92) 48%, #060908 100%);
+}
+
+/* 3D 24k Mirror-Chrome Gold Typography */
+.gold-chrome-text {
+  background: linear-gradient(
+    180deg,
+    #fff8c4 0%,
+    #f5b800 32%,
+    #d4af37 58%,
+    #fff3b0 78%,
+    #b68616 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(92, 62, 7, 0.95))
+    drop-shadow(0 2px 3px rgba(6, 9, 8, 0.85));
+}
+
+/* 3D Extruded Gold Heading for 36 CANDLES */
+.gold-3d-heading {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #b88614 0%,
+    #f5b800 22%,
+    #fff8c4 40%,
+    #d4af37 56%,
+    #fff8c4 72%,
+    #f5b800 88%,
+    #a8770f 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 #704e09) drop-shadow(0 2px 2px rgba(24, 18, 5, 0.55));
+}
+
+.live-sheen-active .gold-3d-heading {
+  animation: metallicSheenSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.gold-sheen-heading {
+  background: linear-gradient(
+    105deg,
+    #d4af37 0%,
+    #f5b800 25%,
+    #fff8c4 48%,
+    #d4af37 72%,
+    #f5b800 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.live-sheen-active .gold-sheen-heading {
+  animation: metallicSheenSweep 6.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Sweeping metallic sheen across flyer gold crest & 36 CANDLES heading */
+.flyer-gold-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 248, 196, 0.28) 46%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(245, 184, 0, 0.24) 54%,
+    transparent 70%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 50%;
+}
+
+.live-sheen-active .flyer-gold-sheen {
+  animation: metallicSheenSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Sweeping metallic border light */
+.border-sheen-layer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 196, 0.36) 46%,
+    rgba(245, 184, 0, 0.45) 50%,
+    rgba(255, 248, 196, 0.32) 54%,
+    transparent 80%
+  );
+  background-size: 260% 260%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.live-sheen-active .border-sheen-layer {
+  opacity: 1;
+  animation: borderSheenSweep 7s ease-in-out infinite;
+}
+
+/* Pulsing Golden Apple Halo */
+.apple-halo {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 248, 196, 0.42) 0%,
+    rgba(245, 184, 0, 0.24) 34%,
+    rgba(212, 175, 55, 0.08) 58%,
+    transparent 74%
+  );
+  opacity: 0.42;
+  transform: scale(0.96);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.live-sheen-active .apple-halo {
+  animation: haloPulse 4.2s ease-in-out infinite;
+}
+
+/* 4-point starburst glints */
+.starburst-glint {
+  opacity: 0.22;
+  transform: scale(0.75) rotate(0deg);
+  transition: opacity 0.6s ease;
+}
+
+.live-sheen-active .starburst-glint-1 {
+  animation: starburstTwinkle 3.4s ease-in-out infinite;
+}
+
+.live-sheen-active .starburst-glint-2 {
+  animation: starburstTwinkle 4.1s ease-in-out 0.9s infinite;
+}
+
+.live-sheen-active .starburst-glint-3 {
+  animation: starburstTwinkle 3.8s ease-in-out 1.7s infinite;
+}
+
+.live-sheen-active .starburst-glint-4 {
+  animation: starburstTwinkle 4.5s ease-in-out 2.3s infinite;
+}
+
+/* Drifting Golden Smoke Wisps */
+.smoke-wisp {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  will-change: transform, opacity;
+}
+
+.live-sheen-active .smoke-wisp-left {
+  opacity: 0.62;
+  animation: smokeDriftLeft 10s ease-in-out infinite;
+}
+
+.live-sheen-active .smoke-wisp-right {
+  opacity: 0.58;
+  animation: smokeDriftRight 11.5s ease-in-out infinite;
+}
+
+/* Living Flyer Smoke Layers (gently undulating along original smoke channels) */
+.flyer-smoke-layer {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  will-change: transform, opacity;
+}
+
+.live-sheen-active .flyer-smoke-left {
+  animation: flyerSmokeCurlLeft 6.2s ease-in-out infinite;
+}
+
+.live-sheen-active .flyer-smoke-right {
+  animation: flyerSmokeCurlRight 7s ease-in-out infinite;
+}
+
+.flyer-smoke-shimmer {
+  background: linear-gradient(
+    0deg,
+    transparent 0%,
+    rgba(255, 248, 196, 0.34) 24%,
+    rgba(245, 184, 0, 0.42) 50%,
+    rgba(255, 248, 196, 0.3) 76%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.live-sheen-active .flyer-smoke-shimmer {
+  opacity: 0.78;
+  animation: smokeShimmerRise 4.8s linear infinite;
+}
+
+/* Subtle pulsing unlock prompt pill */
+.unlock-pill-pulse {
+  animation: unlockPillBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes metallicSheenSweep {
+  0%, 15% {
+    background-position: 110% 50%;
+  }
+  55%, 100% {
+    background-position: -110% 50%;
+  }
+}
+
+@keyframes borderSheenSweep {
+  0%, 10% {
+    background-position: 150% 150%;
+  }
+  55%, 100% {
+    background-position: -150% -150%;
+  }
+}
+
+@keyframes haloPulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes starburstTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(22deg);
+  }
+}
+
+@keyframes smokeDriftLeft {
+  0% {
+    transform: translate3d(-6%, 10%, 0) scale(0.98) rotate(-1.5deg);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(8%, -12%, 0) scale(1.08) rotate(2deg);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-6%, 10%, 0) scale(0.98) rotate(-1.5deg);
+    opacity: 0.34;
+  }
+}
+
+@keyframes smokeDriftRight {
+  0% {
+    transform: translate3d(6%, 8%, 0) scale(1.04) rotate(1.5deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(-8%, -12%, 0) scale(0.98) rotate(-2deg);
+    opacity: 0.64;
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.04) rotate(1.5deg);
+    opacity: 0.32;
+  }
+}
+
+@keyframes flyerSmokeCurlLeft {
+  0% {
+    transform: translate3d(-4px, 16px, 0) scale(0.99);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) scale(1.045);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-4px, 16px, 0) scale(0.99);
+    opacity: 0.25;
+  }
+}
+
+@keyframes flyerSmokeCurlRight {
+  0% {
+    transform: translate3d(4px, 18px, 0) scale(0.99);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-12px, -22px, 0) scale(1.045);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(4px, 18px, 0) scale(0.99);
+    opacity: 0.25;
+  }
+}
+
+@keyframes smokeShimmerRise {
+  0% {
+    background-position: 50% 140%;
+  }
+  100% {
+    background-position: 50% -140%;
+  }
+}
+
+@keyframes unlockPillBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 18px rgba(245, 184, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 28px rgba(255, 248, 196, 0.45), 0 10px 28px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-sheen-active .gold-3d-heading,
+  .live-sheen-active .gold-sheen-heading,
+  .live-sheen-active .border-sheen-layer,
+  .live-sheen-active .apple-halo,
+  .live-sheen-active .starburst-glint,
+  .live-sheen-active .smoke-wisp-left,
+  .live-sheen-active .smoke-wisp-right,
+  .live-sheen-active .flyer-smoke-left,
+  .live-sheen-active .flyer-smoke-right,
+  .live-sheen-active .flyer-smoke-shimmer,
+  .live-sheen-active .flyer-gold-sheen,
+  .unlock-pill-pulse {
+    animation: none !important;
+  }
+}
